@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - GopherMart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        nav {
+            background: #1e293b;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #22d3ee; text-decoration: none; }
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-links a { color: #94a3b8; text-decoration: none; }
+        .nav-links a:hover { color: #22d3ee; }
+        .container { max-width: 600px; margin: 0 auto; padding: 2rem; }
+        h1 { margin-bottom: 2rem; }
+        .card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid #334155;
+            margin-bottom: 1.5rem;
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #94a3b8;
+            font-size: 0.875rem;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #e2e8f0;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        input:focus, textarea:focus { outline: none; border-color: #22d3ee; }
+        textarea { resize: vertical; min-height: 100px; }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .btn-primary { background: #22d3ee; color: #0f172a; }
+        .btn-primary:hover { background: #06b6d4; }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #334155;
+            color: #94a3b8;
+        }
+        .success {
+            background: #14532d;
+            border: 1px solid #22c55e;
+            color: #86efac;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        .error {
+            background: #7f1d1d;
+            border: 1px solid #dc2626;
+            color: #fca5a5;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        .avatar-section { text-align: center; margin-bottom: 2rem; }
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #334155;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            overflow: hidden;
+        }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .user-badge {
+            background: #334155;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+        }
+        .actions { display: flex; gap: 1rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">GopherMart</a>
+        <div class="nav-links">
+            <a href="/products">Products</a>
+            <a href="/dashboard">Dashboard</a>
+            <span class="user-badge">{{.User.Username}}</span>
+            <a href="/logout" class="btn btn-primary" style="padding: 0.5rem 1rem;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Edit Profile</h1>
+
+        {{if .Success}}
+        <div class="success">Profile updated successfully!</div>
+        {{end}}
+
+        {{if .Error}}
+        <div class="error">{{.Error}}</div>
+        {{end}}
+
+        <div class="card">
+            <div class="avatar-section">
+                <div class="avatar">
+                    {{if .User.Avatar}}
+                    <img src="{{.User.Avatar}}" alt="Avatar">
+                    {{else}}
+                    👤
+                    {{end}}
+                </div>
+                <form method="POST" action="/upload-avatar" enctype="multipart/form-data" style="display: inline;">
+                    <input type="file" name="avatar" id="avatar" style="display: none;" onchange="this.form.submit()">
+                    <label for="avatar" class="btn btn-outline" style="cursor: pointer;">Change Avatar</label>
+                </form>
+            </div>
+
+            <form method="POST" action="/profile/edit">
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" id="full_name" name="full_name" value="{{.User.FullName}}">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" value="{{.User.Email}}">
+                </div>
+
+                <div class="form-group">
+                    <label for="bio">Bio</label>
+                    <textarea id="bio" name="bio" placeholder="Tell us about yourself...">{{.User.Bio}}</textarea>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <a href="/profile" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+

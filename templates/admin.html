@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - GopherMart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        nav {
+            background: #1e293b;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #22d3ee; text-decoration: none; }
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-links a { color: #94a3b8; text-decoration: none; }
+        .nav-links a:hover { color: #22d3ee; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .admin-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .admin-badge {
+            background: #7c3aed;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        h1 { font-size: 1.75rem; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: #1e293b;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            text-align: center;
+        }
+        .stat-value { font-size: 2.5rem; font-weight: 700; color: #22d3ee; }
+        .stat-label { color: #94a3b8; font-size: 0.875rem; margin-top: 0.5rem; }
+        .admin-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .admin-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 2rem 1rem;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .admin-link:hover {
+            border-color: #22d3ee;
+            background: #334155;
+        }
+        .admin-link-icon { font-size: 2rem; }
+        .admin-link-title { font-weight: 600; }
+        .admin-link-desc { color: #64748b; font-size: 0.75rem; text-align: center; }
+        .user-badge {
+            background: #334155;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+        }
+        .btn { padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; font-weight: 500; }
+        .btn-primary { background: #22d3ee; color: #0f172a; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">GopherMart</a>
+        <div class="nav-links">
+            <a href="/products">Products</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/admin">Admin</a>
+            <span class="user-badge">{{.User.Username}}</span>
+            <a href="/logout" class="btn btn-primary">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="admin-header">
+            <h1>Admin Panel</h1>
+            <span class="admin-badge">ADMIN</span>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">{{.UserCount}}</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{.OrderCount}}</div>
+                <div class="stat-label">Total Orders</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{.ProductCount}}</div>
+                <div class="stat-label">Products</div>
+            </div>
+        </div>
+
+        <h2 style="margin-bottom: 1rem; font-size: 1.25rem;">Admin Tools</h2>
+        <div class="admin-menu">
+            <a href="/admin/users" class="admin-link">
+                <span class="admin-link-icon">👥</span>
+                <span class="admin-link-title">Manage Users</span>
+                <span class="admin-link-desc">View and manage user accounts</span>
+            </a>
+            <a href="/admin/backup" class="admin-link">
+                <span class="admin-link-icon">💾</span>
+                <span class="admin-link-title">Database Backup</span>
+                <span class="admin-link-desc">Create database backups</span>
+            </a>
+            <a href="/admin/ping" class="admin-link">
+                <span class="admin-link-icon">🌐</span>
+                <span class="admin-link-title">Network Tools</span>
+                <span class="admin-link-desc">Ping and connectivity tests</span>
+            </a>
+            <a href="/admin/fetch" class="admin-link">
+                <span class="admin-link-icon">📡</span>
+                <span class="admin-link-title">URL Fetcher</span>
+                <span class="admin-link-desc">Fetch external resources</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
+

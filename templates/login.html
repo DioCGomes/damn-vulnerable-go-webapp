@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - GopherMart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .logo a {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #22d3ee;
+            text-decoration: none;
+        }
+        .card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid #334155;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        .form-group { margin-bottom: 1.25rem; }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: #94a3b8;
+        }
+        input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #e2e8f0;
+            font-size: 1rem;
+        }
+        input:focus {
+            outline: none;
+            border-color: #22d3ee;
+        }
+        .btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: #22d3ee;
+            color: #0f172a;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #06b6d4; }
+        .error {
+            background: #7f1d1d;
+            border: 1px solid #dc2626;
+            color: #fca5a5;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #64748b;
+        }
+        .footer a { color: #22d3ee; text-decoration: none; }
+        .demo-users {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: #334155;
+            border-radius: 8px;
+            font-size: 0.8rem;
+        }
+        .demo-users h4 { margin-bottom: 0.5rem; color: #94a3b8; }
+        .demo-users code { color: #22d3ee; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <a href="/">GopherMart</a>
+        </div>
+        
+        <div class="card">
+            <h1>Welcome Back</h1>
+            
+            {{if .Error}}
+            <div class="error">{{.Error}}</div>
+            {{end}}
+            
+            <form method="POST" action="/login">
+                <input type="hidden" name="redirect" value="{{.Redirect}}">
+                
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required placeholder="Enter your username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+                
+                <button type="submit" class="btn">Sign In</button>
+            </form>
+            
+            <div class="footer">
+                Don't have an account? <a href="/register">Sign up</a>
+            </div>
+
+            <div class="demo-users">
+                <h4>Demo Accounts:</h4>
+                <p><code>john_doe</code> / <code>password123</code></p>
+                <p><code>jane_smith</code> / <code>jane2024</code></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

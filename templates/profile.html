@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - GopherMart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        nav {
+            background: #1e293b;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #22d3ee; text-decoration: none; }
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-links a { color: #94a3b8; text-decoration: none; }
+        .nav-links a:hover { color: #22d3ee; }
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem; }
+        .profile-header {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #334155;
+        }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            overflow: hidden;
+        }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-name h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+        .profile-name p { color: #94a3b8; }
+        .admin-badge {
+            display: inline-block;
+            background: #7c3aed;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-left: 0.5rem;
+        }
+        .profile-section {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #334155;
+        }
+        .section-title {
+            font-size: 1rem;
+            color: #94a3b8;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #334155;
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-label { color: #64748b; }
+        .info-value { color: #e2e8f0; }
+        .bio { line-height: 1.7; color: #94a3b8; }
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-primary { background: #22d3ee; color: #0f172a; }
+        .btn-primary:hover { background: #06b6d4; }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #334155;
+            color: #94a3b8;
+        }
+        .btn-outline:hover { border-color: #22d3ee; color: #22d3ee; }
+        .actions { display: flex; gap: 1rem; margin-top: 1rem; }
+        .user-badge {
+            background: #334155;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+        }
+        .balance-display {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #22d3ee;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">GopherMart</a>
+        <div class="nav-links">
+            <a href="/products">Products</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/messages">Messages</a>
+            <span class="user-badge">{{.User.Username}}</span>
+            <a href="/logout" class="btn btn-primary" style="padding: 0.5rem 1rem;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="profile-header">
+            <div class="avatar">
+                {{if .ProfileUser.Avatar}}
+                <img src="{{.ProfileUser.Avatar}}" alt="Avatar">
+                {{else}}
+                👤
+                {{end}}
+            </div>
+            <div class="profile-name">
+                <h1>{{.ProfileUser.FullName}}{{if .ProfileUser.IsAdmin}}<span class="admin-badge">ADMIN</span>{{end}}</h1>
+                <p>@{{.ProfileUser.Username}}</p>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <div class="section-title">About</div>
+            <p class="bio">{{if .ProfileUser.Bio}}{{.ProfileUser.Bio}}{{else}}No bio provided.{{end}}</p>
+        </div>
+
+        <div class="profile-section">
+            <div class="section-title">Account Information</div>
+            <div class="info-row">
+                <span class="info-label">Username</span>
+                <span class="info-value">{{.ProfileUser.Username}}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Email</span>
+                <span class="info-value">{{.ProfileUser.Email}}</span>
+            </div>
+            {{if .IsOwnProfile}}
+            <div class="info-row">
+                <span class="info-label">Account Balance</span>
+                <span class="info-value balance-display">${{printf "%.2f" .ProfileUser.Balance}}</span>
+            </div>
+            {{end}}
+        </div>
+
+        {{if .IsOwnProfile}}
+        <div class="actions">
+            <a href="/profile/edit" class="btn btn-primary">Edit Profile</a>
+            <a href="/settings" class="btn btn-outline">Account Settings</a>
+            <a href="/export?format=json" class="btn btn-outline">Export Data</a>
+        </div>
+        {{else}}
+        <div class="actions">
+            <a href="/messages" class="btn btn-primary">Send Message</a>
+        </div>
+        {{end}}
+    </div>
+</body>
+</html>
+

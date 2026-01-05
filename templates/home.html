@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GopherMart - Your Trusted Online Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        nav {
+            background: #1e293b;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #22d3ee;
+            text-decoration: none;
+        }
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: #22d3ee; }
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: #22d3ee;
+            color: #0f172a;
+        }
+        .btn-primary:hover { background: #06b6d4; }
+        .btn-outline {
+            border: 1px solid #22d3ee;
+            color: #22d3ee;
+        }
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #22d3ee, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p { color: #94a3b8; font-size: 1.2rem; max-width: 600px; margin: 0 auto; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #f1f5f9;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .product-card {
+            background: #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: #22d3ee;
+        }
+        .product-image {
+            height: 160px;
+            background: #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        .product-info { padding: 1rem; }
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #f1f5f9;
+        }
+        .product-desc {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #22d3ee;
+        }
+        .product-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 3rem 0;
+        }
+        .feature {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        .feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .feature h3 { margin-bottom: 0.5rem; color: #f1f5f9; }
+        .feature p { color: #94a3b8; font-size: 0.9rem; }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #334155;
+            color: #64748b;
+        }
+        .user-menu { display: flex; align-items: center; gap: 1rem; }
+        .user-badge {
+            background: #334155;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">GopherMart</a>
+        <div class="nav-links">
+            <a href="/products">Products</a>
+            <a href="/search">Search</a>
+            {{if .User}}
+            <div class="user-menu">
+                <span class="user-badge">{{.User.Username}}</span>
+                <a href="/dashboard" class="btn btn-primary">Dashboard</a>
+            </div>
+            {{else}}
+            <a href="/login" class="btn btn-outline">Login</a>
+            <a href="/register" class="btn btn-primary">Sign Up</a>
+            {{end}}
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>Welcome to GopherMart</h1>
+        <p>Your trusted marketplace for tech gear, security tools, and developer essentials. Fast shipping, great prices.</p>
+    </div>
+
+    <div class="container">
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🚀</div>
+                <h3>Fast Shipping</h3>
+                <p>Get your orders delivered within 2-3 business days</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure Payments</h3>
+                <p>Your transactions are protected with encryption</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💬</div>
+                <h3>24/7 Support</h3>
+                <p>Our team is here to help you anytime</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Featured Products</h2>
+        <div class="products-grid">
+            {{range .Products}}
+            <a href="/product/{{.ID}}" class="product-link">
+                <div class="product-card">
+                    <div class="product-image">📦</div>
+                    <div class="product-info">
+                        <div class="product-name">{{.Name}}</div>
+                        <div class="product-desc">{{.Description}}</div>
+                        <div class="product-price">${{printf "%.2f" .Price}}</div>
+                    </div>
+                </div>
+            </a>
+            {{end}}
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="/products" class="btn btn-primary" style="padding: 0.75rem 2rem;">View All Products</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>GopherMart - Built with Go. Your trusted online marketplace.</p>
+    </footer>
+</body>
+</html>
+

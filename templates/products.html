@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - GopherMart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        nav {
+            background: #1e293b;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #22d3ee; text-decoration: none; }
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-links a { color: #94a3b8; text-decoration: none; }
+        .nav-links a:hover { color: #22d3ee; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .page-header h1 { font-size: 1.75rem; }
+        .filters { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 20px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: #22d3ee;
+            color: #0f172a;
+            border-color: #22d3ee;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .product-card {
+            background: #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: #22d3ee;
+        }
+        .product-image {
+            height: 180px;
+            background: #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        .product-info { padding: 1.25rem; }
+        .product-category {
+            font-size: 0.75rem;
+            color: #22d3ee;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+        .product-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #f1f5f9;
+        }
+        .product-desc {
+            font-size: 0.875rem;
+            color: #94a3b8;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #22d3ee;
+        }
+        .product-stock {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+        .product-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+        .btn { padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; font-weight: 500; }
+        .btn-primary { background: #22d3ee; color: #0f172a; }
+        .user-badge {
+            background: #334155;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">GopherMart</a>
+        <div class="nav-links">
+            <a href="/products">Products</a>
+            <a href="/search">Search</a>
+            {{if .User}}
+            <a href="/dashboard">Dashboard</a>
+            <span class="user-badge">{{.User.Username}}</span>
+            <a href="/logout" class="btn btn-primary">Logout</a>
+            {{else}}
+            <a href="/login" class="btn btn-primary">Login</a>
+            {{end}}
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>All Products</h1>
+        </div>
+
+        <div class="filters" style="margin-bottom: 2rem;">
+            <a href="/products" class="filter-btn {{if not .Category}}active{{end}}">All</a>
+            {{range .Categories}}
+            <a href="/products?category={{.}}" class="filter-btn {{if eq $.Category .}}active{{end}}">{{.}}</a>
+            {{end}}
+        </div>
+
+        <div class="products-grid">
+            {{range .Products}}
+            <a href="/product/{{.ID}}" class="product-link">
+                <div class="product-card">
+                    <div class="product-image">📦</div>
+                    <div class="product-info">
+                        <div class="product-category">{{.Category}}</div>
+                        <div class="product-name">{{.Name}}</div>
+                        <div class="product-desc">{{.Description}}</div>
+                        <div class="product-footer">
+                            <div class="product-price">${{printf "%.2f" .Price}}</div>
+                            <div class="product-stock">{{.Stock}} in stock</div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {{else}}
+            <p style="color: #64748b;">No products found.</p>
+            {{end}}
+        </div>
+    </div>
+</body>
+</html>
+

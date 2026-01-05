@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search - GopherMart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        nav {
+            background: #1e293b;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #22d3ee; text-decoration: none; }
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-links a { color: #94a3b8; text-decoration: none; }
+        .nav-links a:hover { color: #22d3ee; }
+        .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+        .search-header { text-align: center; margin-bottom: 2rem; }
+        .search-header h1 { font-size: 2rem; margin-bottom: 1rem; }
+        .search-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .search-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #e2e8f0;
+            font-size: 1rem;
+        }
+        .search-input:focus { outline: none; border-color: #22d3ee; }
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+        .btn-primary { background: #22d3ee; color: #0f172a; }
+        .btn-primary:hover { background: #06b6d4; }
+        .results { margin-top: 2rem; }
+        .results-header { color: #94a3b8; margin-bottom: 1rem; }
+        .result-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            text-decoration: none;
+            color: inherit;
+            transition: border-color 0.2s;
+        }
+        .result-item:hover { border-color: #22d3ee; }
+        .result-image {
+            width: 80px;
+            height: 80px;
+            background: #334155;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        .result-info { flex: 1; }
+        .result-name { font-weight: 600; margin-bottom: 0.25rem; }
+        .result-desc { color: #94a3b8; font-size: 0.875rem; margin-bottom: 0.5rem; }
+        .result-price { color: #22d3ee; font-weight: 600; }
+        .user-badge {
+            background: #334155;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">GopherMart</a>
+        <div class="nav-links">
+            <a href="/products">Products</a>
+            <a href="/search">Search</a>
+            {{if .User}}
+            <a href="/dashboard">Dashboard</a>
+            <span class="user-badge">{{.User.Username}}</span>
+            <a href="/logout" class="btn btn-primary" style="padding: 0.5rem 1rem;">Logout</a>
+            {{else}}
+            <a href="/login" class="btn btn-primary" style="padding: 0.5rem 1rem;">Login</a>
+            {{end}}
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="search-header">
+            <h1>Search Products</h1>
+            <form method="GET" action="/search" class="search-form">
+                <input type="text" name="q" class="search-input" placeholder="Search for products..." value="">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+        </div>
+
+        {{if .Query}}
+        <div class="results">
+            <p class="results-header">Search results for: {{.Query}}</p>
+            
+            {{range .Results}}
+            <a href="/product/{{.ID}}" class="result-item">
+                <div class="result-image">📦</div>
+                <div class="result-info">
+                    <div class="result-name">{{.Name}}</div>
+                    <div class="result-desc">{{.Description}}</div>
+                    <div class="result-price">${{printf "%.2f" .Price}}</div>
+                </div>
+            </a>
+            {{else}}
+            <p style="color: #64748b; text-align: center; padding: 2rem;">No products found matching your search.</p>
+            {{end}}
+        </div>
+        {{end}}
+    </div>
+</body>
+</html>
+

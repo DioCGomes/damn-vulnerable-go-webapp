@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Product.Name}} - GopherMart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        nav {
+            background: #1e293b;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #22d3ee; text-decoration: none; }
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-links a { color: #94a3b8; text-decoration: none; }
+        .nav-links a:hover { color: #22d3ee; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .breadcrumb { margin-bottom: 1.5rem; }
+        .breadcrumb a { color: #94a3b8; text-decoration: none; }
+        .breadcrumb a:hover { color: #22d3ee; }
+        .product-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .product-image {
+            background: #1e293b;
+            border-radius: 12px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            border: 1px solid #334155;
+        }
+        .product-info h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .product-category {
+            color: #22d3ee;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+        .product-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #22d3ee;
+            margin-bottom: 1rem;
+        }
+        .product-desc {
+            color: #94a3b8;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        .product-stock {
+            color: #86efac;
+            margin-bottom: 1.5rem;
+        }
+        .order-form { display: flex; gap: 1rem; align-items: center; }
+        .quantity-input {
+            width: 80px;
+            padding: 0.75rem;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #e2e8f0;
+            font-size: 1rem;
+            text-align: center;
+        }
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .btn-primary { background: #22d3ee; color: #0f172a; }
+        .btn-primary:hover { background: #06b6d4; }
+        .comments-section { margin-top: 3rem; }
+        .section-title { font-size: 1.5rem; margin-bottom: 1.5rem; }
+        .comment-form {
+            background: #1e293b;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #334155;
+        }
+        .comment-form textarea {
+            width: 100%;
+            padding: 1rem;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #e2e8f0;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+            margin-bottom: 1rem;
+        }
+        .comment-form textarea:focus { outline: none; border-color: #22d3ee; }
+        .comment {
+            background: #1e293b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #334155;
+        }
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+        .comment-author { font-weight: 600; color: #22d3ee; }
+        .comment-date { color: #64748b; font-size: 0.875rem; }
+        .comment-content { color: #94a3b8; line-height: 1.6; }
+        .user-badge {
+            background: #334155;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">GopherMart</a>
+        <div class="nav-links">
+            <a href="/products">Products</a>
+            <a href="/search">Search</a>
+            {{if .User}}
+            <a href="/dashboard">Dashboard</a>
+            <span class="user-badge">{{.User.Username}}</span>
+            <a href="/logout" class="btn btn-primary" style="padding: 0.5rem 1rem;">Logout</a>
+            {{else}}
+            <a href="/login" class="btn btn-primary" style="padding: 0.5rem 1rem;">Login</a>
+            {{end}}
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="/">Home</a> / <a href="/products">Products</a> / {{.Product.Name}}
+        </div>
+
+        <div class="product-detail">
+            <div class="product-image">📦</div>
+            <div class="product-info">
+                <div class="product-category">{{.Product.Category}}</div>
+                <h1>{{.Product.Name}}</h1>
+                <div class="product-price">${{printf "%.2f" .Product.Price}}</div>
+                <p class="product-desc">{{.Product.Description}}</p>
+                <p class="product-stock">{{.Product.Stock}} items in stock</p>
+                
+                {{if .User}}
+                <form method="POST" action="/order/create" class="order-form">
+                    <input type="hidden" name="product_id" value="{{.Product.ID}}">
+                    <input type="number" name="quantity" value="1" min="1" max="{{.Product.Stock}}" class="quantity-input">
+                    <button type="submit" class="btn btn-primary">Add to Cart</button>
+                </form>
+                {{else}}
+                <a href="/login?redirect=/product/{{.Product.ID}}" class="btn btn-primary">Login to Purchase</a>
+                {{end}}
+            </div>
+        </div>
+
+        <div class="comments-section">
+            <h2 class="section-title">Reviews & Comments</h2>
+            
+            {{if .User}}
+            <div class="comment-form">
+                <form method="POST" action="/product/{{.Product.ID}}">
+                    <textarea name="comment" placeholder="Write your review..."></textarea>
+                    <button type="submit" class="btn btn-primary">Post Comment</button>
+                </form>
+            </div>
+            {{else}}
+            <p style="color: #64748b; margin-bottom: 1.5rem;"><a href="/login" style="color: #22d3ee;">Login</a> to leave a comment</p>
+            {{end}}
+
+            {{range .Comments}}
+            <div class="comment">
+                <div class="comment-header">
+                    <span class="comment-author">{{.Username}}</span>
+                    <span class="comment-date">{{.CreatedAt}}</span>
+                </div>
+                <div class="comment-content">{{.Content | unsafe}}</div>
+            </div>
+            {{else}}
+            <p style="color: #64748b;">No comments yet. Be the first to review!</p>
+            {{end}}
+        </div>
+    </div>
+</body>
+</html>
+

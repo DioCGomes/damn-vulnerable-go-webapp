@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - GopherMart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        nav {
+            background: #1e293b;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #22d3ee; text-decoration: none; }
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-links a { color: #94a3b8; text-decoration: none; transition: color 0.2s; }
+        .nav-links a:hover { color: #22d3ee; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .page-header { margin-bottom: 2rem; }
+        .page-header h1 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+        .page-header p { color: #94a3b8; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: #1e293b;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+        .stat-label { color: #94a3b8; font-size: 0.875rem; margin-bottom: 0.5rem; }
+        .stat-value { font-size: 2rem; font-weight: 700; color: #22d3ee; }
+        .section { margin-bottom: 2rem; }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .section-title { font-size: 1.25rem; }
+        .card {
+            background: #1e293b;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            overflow: hidden;
+        }
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+        .quick-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .quick-link:hover { border-color: #22d3ee; background: #334155; }
+        .quick-link-icon { font-size: 1.5rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #334155; }
+        th { background: #334155; color: #94a3b8; font-weight: 500; font-size: 0.875rem; }
+        .status { padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 500; }
+        .status-pending { background: #854d0e; color: #fef08a; }
+        .status-shipped { background: #1e40af; color: #93c5fd; }
+        .status-delivered { background: #166534; color: #86efac; }
+        .btn { padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; font-weight: 500; }
+        .btn-primary { background: #22d3ee; color: #0f172a; }
+        .btn-sm { padding: 0.25rem 0.75rem; font-size: 0.875rem; }
+        .user-badge {
+            background: #334155;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+        }
+        .admin-badge {
+            background: #7c3aed;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">GopherMart</a>
+        <div class="nav-links">
+            <a href="/products">Products</a>
+            <a href="/orders">Orders</a>
+            <a href="/messages">Messages</a>
+            {{if .User.IsAdmin}}<a href="/admin">Admin</a>{{end}}
+            <span class="user-badge">{{.User.Username}}{{if .User.IsAdmin}}<span class="admin-badge">ADMIN</span>{{end}}</span>
+            <a href="/logout" class="btn btn-primary">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Welcome back, {{.User.FullName}}</h1>
+            <p>Manage your account and orders</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Account Balance</div>
+                <div class="stat-value">${{printf "%.2f" .User.Balance}}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Unread Messages</div>
+                <div class="stat-value">{{.MessageCount}}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Member Since</div>
+                <div class="stat-value">2024</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title" style="margin-bottom: 1rem;">Quick Links</h2>
+            <div class="quick-links">
+                <a href="/profile" class="quick-link">
+                    <span class="quick-link-icon">👤</span>
+                    <span>My Profile</span>
+                </a>
+                <a href="/orders" class="quick-link">
+                    <span class="quick-link-icon">📦</span>
+                    <span>My Orders</span>
+                </a>
+                <a href="/messages" class="quick-link">
+                    <span class="quick-link-icon">💬</span>
+                    <span>Messages</span>
+                </a>
+                <a href="/transfer" class="quick-link">
+                    <span class="quick-link-icon">💸</span>
+                    <span>Transfer Funds</span>
+                </a>
+                <a href="/settings" class="quick-link">
+                    <span class="quick-link-icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+                <a href="/products" class="quick-link">
+                    <span class="quick-link-icon">🛒</span>
+                    <span>Shop Now</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">Recent Orders</h2>
+                <a href="/orders" class="btn btn-primary btn-sm">View All</a>
+            </div>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{range .RecentOrders}}
+                        <tr>
+                            <td>#{{.ID}}</td>
+                            <td>{{.ProductName}}</td>
+                            <td>{{.Quantity}}</td>
+                            <td>${{printf "%.2f" .Total}}</td>
+                            <td>
+                                <span class="status status-{{.Status}}">{{.Status}}</span>
+                            </td>
+                        </tr>
+                        {{else}}
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: #64748b;">No orders yet. <a href="/products" style="color: #22d3ee;">Start shopping!</a></td>
+                        </tr>
+                        {{end}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

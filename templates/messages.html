@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - GopherMart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        nav {
+            background: #1e293b;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #22d3ee; text-decoration: none; }
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-links a { color: #94a3b8; text-decoration: none; }
+        .nav-links a:hover { color: #22d3ee; }
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem; }
+        h1 { margin-bottom: 2rem; }
+        .compose-card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #334155;
+            margin-bottom: 2rem;
+        }
+        .compose-title { font-size: 1rem; margin-bottom: 1rem; color: #94a3b8; }
+        .compose-form { display: flex; flex-direction: column; gap: 1rem; }
+        select, textarea {
+            padding: 0.75rem 1rem;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #e2e8f0;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        select:focus, textarea:focus { outline: none; border-color: #22d3ee; }
+        textarea { resize: vertical; min-height: 80px; }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            width: fit-content;
+        }
+        .btn-primary { background: #22d3ee; color: #0f172a; }
+        .btn-primary:hover { background: #06b6d4; }
+        .messages-list { display: flex; flex-direction: column; gap: 1rem; }
+        .message {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 1.25rem;
+            border: 1px solid #334155;
+        }
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+        .message-from {
+            font-weight: 600;
+            color: #22d3ee;
+        }
+        .message-date { color: #64748b; font-size: 0.875rem; }
+        .message-content { color: #94a3b8; line-height: 1.6; }
+        .user-badge {
+            background: #334155;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">GopherMart</a>
+        <div class="nav-links">
+            <a href="/products">Products</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/messages">Messages</a>
+            <span class="user-badge">{{.User.Username}}</span>
+            <a href="/logout" class="btn btn-primary" style="padding: 0.5rem 1rem;">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Messages</h1>
+
+        <div class="compose-card">
+            <div class="compose-title">Compose New Message</div>
+            <form method="POST" action="/message/send" class="compose-form">
+                <select name="to_user_id" required>
+                    <option value="">Select recipient...</option>
+                    {{range .Users}}
+                    <option value="{{.ID}}">{{.Username}}</option>
+                    {{end}}
+                </select>
+                <textarea name="content" placeholder="Write your message..." required></textarea>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+
+        <h2 style="margin-bottom: 1rem; font-size: 1.25rem;">Inbox</h2>
+        <div class="messages-list">
+            {{range .Messages}}
+            <div class="message">
+                <div class="message-header">
+                    <span class="message-from">From: {{.FromUser}}</span>
+                    <span class="message-date">{{.CreatedAt}}</span>
+                </div>
+                <div class="message-content">{{.Content}}</div>
+            </div>
+            {{else}}
+            <div class="empty-state">
+                <p>No messages yet.</p>
+            </div>
+            {{end}}
+        </div>
+    </div>
+</body>
+</html>
+

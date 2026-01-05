@@ -1,0 +1,7 @@
+This is another public file.
+
+Nothing sensitive here... or is there?
+
+The real secrets are in other directories!
+Can you find them?
+
