@@ -41,8 +41,8 @@ Prerequisites:
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/dvga.git
-cd dvga
+git clone https://github.com/DioCGomes/damn-vulnerable-go-webapp.git
+cd damn-vulnerable-go-webapp
 
 # Using Make
 make deps
@@ -137,7 +137,7 @@ nerdctl compose down -v
 ## Project Structure
 
 ```text
-dvga/
+damn-vulnerable-go-webapp/
 ├── main.go              # Main application with all handlers
 ├── go.mod               # Go module file
 ├── Makefile             # Build automation
